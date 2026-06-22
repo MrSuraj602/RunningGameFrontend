@@ -119,6 +119,8 @@ export default function MapPage() {
     const map = mapInstanceRef.current;
     if (!map || !territories || !isMapsScriptLoaded) return;
 
+    console.log("Territories", territories);
+
     // Remove previous polygons
     polygonsRef.current.forEach((poly) => poly.setMap(null));
     polygonsRef.current = [];
@@ -127,6 +129,7 @@ export default function MapPage() {
     territories.forEach((t) => {
       try {
         const path: google.maps.LatLngLiteral[] = JSON.parse(t.polygonJson);
+        console.log("Coordinates", path);
         const isMyTerritory = t.userId === currentUser?.id;
 
         // styling parameters based on ownership
@@ -226,7 +229,7 @@ export default function MapPage() {
             <span className="text-sm text-slate-400 font-bold">Synchronizing territories...</span>
           </div>
         )}
-        <div ref={mapRef} className="w-full h-full" />
+        <div ref={mapRef} className="absolute inset-0 w-full h-full" />
       </div>
     </div>
   );

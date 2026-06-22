@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 let isScriptLoaded = false;
+let isScriptCreated = false;
 let callbacks: (() => void)[] = [];
 
 export function useGoogleMaps() {
@@ -15,7 +16,8 @@ export function useGoogleMaps() {
     const callback = () => setLoaded(true);
     callbacks.push(callback);
 
-    if (callbacks.length === 1) {
+    if (!isScriptCreated) {
+      isScriptCreated = true;
       const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
       if (!apiKey) {
         console.error('Google Maps API Key is missing. Check your VITE_GOOGLE_MAPS_API_KEY environment variable.');
